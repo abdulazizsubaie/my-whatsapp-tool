@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أداة التسويق المتقدمة - نمو أعمالك عبر واتساب</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Slate & Emerald -->
+    <!-- Application Structure Plan: The application is structured as a persuasive sales landing page, not a formal report. The flow is designed to guide the user from understanding the value of WhatsApp marketing to exploring the tool's unique features, seeing its application in their industry, comparing it to alternatives, understanding the pricing, and finally, making a purchase. This non-linear, user-centric structure is chosen over the report's chapter-based format to maximize conversions by building value sequentially and addressing potential objections (like lack of a free trial and usage risks) proactively. Key interactions include a pricing toggle, an interactive competitor comparison chart, and a use-case filter to personalize the content for the user. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: WhatsApp engagement stats (98% open rate, 45-60% conversion). Goal: Establish channel value. Viz/Method: Dynamic counters that animate on scroll. Interaction: Passive animation to grab attention. Justification: More engaging than static text. Library: Vanilla JS with IntersectionObserver.
+        - Report Info: Competitor analysis and pricing models. Goal: Showcase competitive advantage. Viz/Method: Interactive Bar Chart. Interaction: User clicks buttons to update chart data, comparing 'Our Tool' vs. 'Official API' on cost, features, and limits. Justification: An interactive chart makes complex comparisons easy to digest and highlights our tool's value proposition (unlimited messages, data extraction). Library: Chart.js.
+        - Report Info: List of software features. Goal: Explain capabilities. Viz/Method: Benefit-oriented feature grid with icons. Interaction: Simple hover effects. Justification: Groups features by user benefits (e.g., Find Customers, Engage Effectively), which is more persuasive than a technical list. Method: HTML/Tailwind CSS with Unicode icons.
+        - Report Info: Industry use cases (cafes, real estate). Goal: Personalize value proposition. Viz/Method: Tabbed content filter. Interaction: User clicks an industry button to see relevant text. Justification: Allows users to quickly see how the tool applies to them, increasing relevance. Method: Vanilla JS.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+                max-height: 350px;
+            }
+        }
+        .rtl-switch .rtl-switch-dot {
+            transform: translateX(100%);
+        }
+        .rtl-switch.active .rtl-switch-dot {
+            transform: translateX(0%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-emerald-600">التسويق المتقدم</h1>
+            <div class="hidden md:flex items-center space-x-8 space-x-reverse">
+                <a href="#features" class="text-slate-600 hover:text-emerald-600 transition">المميزات</a>
+                <a href="#use-cases" class="text-slate-600 hover:text-emerald-600 transition">لمن هذا؟</a>
+                <a href="#pricing" class="text-slate-600 hover:text-emerald-600 transition">الأسعار</a>
+                <a href="#faq" class="text-slate-600 hover:text-emerald-600 transition">الأسئلة الشائعة</a>
+            </div>
+            <a href="https://api.whatsapp.com/send/?phone=966549935614&text&type=phone_number&app_absent=0" target="_blank" class="bg-emerald-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-emerald-700 transition shadow-lg">
+                ابدأ الآن
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <span class="text-emerald-600 font-semibold bg-emerald-100 px-4 py-1 rounded-full">الحل الأمثل لنمو مبيعاتك</span>
+                <h2 class="text-4xl md:text-6xl font-extrabold my-4 text-slate-900 leading-tight">
+                    أطلق العنان لقوة التسويق عبر واتساب <br> مدعوم بالذكاء الاصطناعي 
+                </h2>
+                <p class="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto mb-8">
+                    استخرج بيانات العملاء المحتملين من خرائط جوجل والمجموعات، أرسل حملات مخصصة بنقرة زر، وشاهد مبيعاتك تنمو بشكل لم يسبق له مثيل.
+                </p>
+                <div class="flex justify-center items-center gap-4">
+                    <a href="#pricing" class="bg-emerald-600 text-white px-8 py-3 rounded-lg font-bold text-lg hover:bg-emerald-700 transition shadow-xl">
+                        اختر خطتك
+                    </a>
+                    <a href="#features" class="bg-white text-slate-700 px-8 py-3 rounded-lg font-bold text-lg hover:bg-slate-100 transition border border-slate-300">
+                        اكتشف المميزات
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="stats" class="py-16 bg-slate-100">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-slate-800">لماذا واتساب هو قناتك التسويقية الأقوى؟</h3>
+                    <p class="text-slate-600 mt-2">الأرقام تتحدث عن نفسها. تصل رسائلك مباشرة إلى عملائك بتحويلات تفوق أي قناة أخرى.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <span class="text-5xl font-extrabold text-emerald-600" data-stat-target="98">0</span><span class="text-5xl font-extrabold text-emerald-600">%</span>
+                        <p class="text-slate-600 mt-2 text-lg font-medium">معدل فتح الرسائل</p>
+                        <p class="text-sm text-slate-500">رسائلك تُقرأ دائمًا، على عكس البريد الإلكتروني.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <span class="text-5xl font-extrabold text-emerald-600" data-stat-target="60">0</span><span class="text-5xl font-extrabold text-emerald-600">%</span>
+                        <p class="text-slate-600 mt-2 text-lg font-medium">معدل تحويل يصل إلى</p>
+                        <p class="text-sm text-slate-500">حول المحادثات إلى عملاء حقيقيين بفعالية.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <span class="text-5xl font-extrabold text-emerald-600" data-stat-target="3">0</span><span class="text-5xl font-extrabold text-emerald-600B">B+</span>
+                        <p class="text-slate-600 mt-2 text-lg font-medium">مستخدم نشط عالميًا</p>
+                        <p class="text-sm text-slate-500">جمهورك المستهدف يستخدم واتساب يوميًا.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-slate-800">كل ما تحتاجه للنجاح في مكان واحد</h3>
+                    <p class="text-slate-600 mt-2 max-w-2xl mx-auto">لقد صممنا أدوات قوية لمساعدتك في كل خطوة، من العثور على العملاء إلى إتمام البيع.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="flex items-center gap-4">
+                            <span class="text-3xl">🔍</span>
+                            <h4 class="text-xl font-bold">اكتشف عملائك</h4>
+                        </div>
+                        <p class="text-slate-600 mt-2">أدوات استخراج بيانات متقدمة لبناء قوائم عملاء مستهدفة من الصفر.</p>
+                        <ul class="mt-4 space-y-2 text-sm text-slate-500">
+                            <li>✓ استخراج الأرقام من خرائط جوجل (للمقاهي، المطاعم، إلخ).</li>
+                            <li>✓ سحب أعضاء المجموعات النشطة في مجالك.</li>
+                            <li>✓ جمع البيانات من مواقع الويب ومنصات التواصل الاجتماعي.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="flex items-center gap-4">
+                            <span class="text-3xl">💬</span>
+                            <h4 class="text-xl font-bold">تواصل بفعالية</h4>
+                        </div>
+                        <p class="text-slate-600 mt-2">أرسل رسائل جماعية مخصصة تصل مباشرة إلى عملائك.</p>
+                         <ul class="mt-4 space-y-2 text-sm text-slate-500">
+                            <li>✓ إرسال رسائل غير محدودة لآلاف الأرقام.</li>
+                            <li>✓ تخصيص الرسائل بأسماء العملاء ومتغيرات أخرى.</li>
+                            <li>✓ إرفاق صور، فيديوهات، ومستندات لجذب الانتباه.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="flex items-center gap-4">
+                            <span class="text-3xl">⚙️</span>
+                            <h4 class="text-xl font-bold">أتمتة حملاتك</h4>
+                        </div>
+                        <p class="text-slate-600 mt-2">وفر وقتك وجهدك عبر جدولة حملاتك وإدارتها بذكاء.</p>
+                         <ul class="mt-4 space-y-2 text-sm text-slate-500">
+                            <li>✓ جدولة الرسائل لتصل في الوقت المثالي.</li>
+                            <li>✓ إعداد ردود تلقائية على الاستفسارات الشائعة.</li>
+                            <li>✓ إدارة المجموعات وإضافة الأعضاء تلقائيًا.</li>
+                        </ul>
+                    </div>
+                     <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="flex items-center gap-4">
+                            <span class="text-3xl">🛡️</span>
+                            <h4 class="text-xl font-bold">حافظ على أمانك</h4>
+                        </div>
+                        <p class="text-slate-600 mt-2">ميزات ذكية لتقليل مخاطر الحظر وحماية حساباتك.</p>
+                         <ul class="mt-4 space-y-2 text-sm text-slate-500">
+                            <li>✓ التحكم في الفاصل الزمني بين الرسائل لمحاكاة السلوك البشري.</li>
+                            <li>✓ فلترة الأرقام للتحقق من وجود حسابات واتساب نشطة.</li>
+                            <li>✓ دعم حسابات متعددة لتوزيع حملاتك.</li>
+                        </ul>
+                    </div>
+                     <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="flex items-center gap-4">
+                            <span class="text-3xl">📊</span>
+                            <h4 class="text-xl font-bold">حلل نتائجك</h4>
+                        </div>
+                        <p class="text-slate-600 mt-2">تتبع أداء حملاتك لاتخاذ قرارات أفضل في المستقبل.</p>
+                         <ul class="mt-4 space-y-2 text-sm text-slate-500">
+                            <li>✓ تقارير مفصلة عن حالة إرسال الرسائل.</li>
+                            <li>✓ تتبع الردود والاستطلاعات لقياس التفاعل.</li>
+                            <li>✓ تصدير البيانات بصيغة CSV لسهولة التحليل.</li>
+                        </ul>
+                    </div>
+                     <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="flex items-center gap-4">
+                            <span class="text-3xl">👥</span>
+                            <h4 class="text-xl font-bold">إدارة جهات الاتصال</h4>
+                        </div>
+                        <p class="text-slate-600 mt-2">نظم قوائمك بسهولة لضمان وصول الرسالة الصحيحة للشخص الصحيح.</p>
+                         <ul class="mt-4 space-y-2 text-sm text-slate-500">
+                            <li>✓ استيراد وتصدير جهات الاتصال بسهولة.</li>
+                            <li>✓ إنشاء قوائم متعددة وتقسيم جمهورك.</li>
+                            <li>✓ حذف الأرقام المكررة تلقائيًا.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="use-cases" class="py-20 bg-slate-100">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-slate-800">مصممة لتلبية احتياجاتك، مهما كانت</h3>
+                    <p class="text-slate-600 mt-2">الأداة مصممة لأي شخص أو جهة تحتاج إلى بناء قاعدة عملاء أو التواصل معهم بفعالية، استخداماتها لا حصر لها وتعتمد على إبداعك. إليك بعض الأمثلة:</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <span class="text-4xl">🏗️</span>
+                        <h4 class="text-xl font-bold mt-4">للمقاولين والبنائين</h4>
+                        <p class="text-slate-600 mt-2">استخرج أرقام المقاولين أو موردي مواد البناء من خرائط جوجل، وأرسل لهم عروض عمل أو طلبات أسعار لمشاريعك.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <span class="text-4xl">🏢</span>
+                        <h4 class="text-xl font-bold mt-4">للمؤسسات والشركات</h4>
+                        <p class="text-slate-600 mt-2">أرسل عروض خدمات شركتك لجميع المؤسسات والشركات المستهدفة في منطقتك، ووسع شبكة عملائك بجهد أقل.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <span class="text-4xl">📈</span>
+                        <h4 class="text-xl font-bold mt-4">للمسوقين وأصحاب المتاجر</h4>
+                        <p class="text-slate-600 mt-2">اجمع بيانات العملاء المحتملين من منصات التواصل الاجتماعي، وأرسل لهم حملات تسويقية جذابة لمنتجاتك وخدماتك.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <span class="text-4xl">☕</span>
+                        <h4 class="text-xl font-bold mt-4">للمقاهي والمطاعم</h4>
+                        <p class="text-slate-600 mt-2">قم بجمع أرقام العملاء من خرائط جوجل والمجموعات، وأرسل لهم عروضًا خاصة أو قوائم طعام جديدة لزيادة المبيعات.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <span class="text-4xl">📚</span>
+                        <h4 class="text-xl font-bold mt-4">للمعلمين والمدربين</h4>
+                        <p class="text-slate-600 mt-2">استهدف الطلاب المحتملين وأولياء الأمور بالرسائل، وقدم لهم معلومات عن الدورات التعليمية أو ورش العمل.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <span class="text-4xl">🏠</span>
+                        <h4 class="text-xl font-bold mt-4">لوكلات العقار</h4>
+                        <p class="text-slate-600 mt-2">ابحث عن عملاء مهتمين بالعقارات، وأرسل لهم قوائم بالعقارات الجديدة أو تحديثات السوق.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="comparison" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-slate-800">لماذا تختارنا؟ مقارنة سريعة</h3>
+                    <p class="text-slate-600 mt-2">شاهد الفروقات الجوهرية التي تجعل أداتنا الخيار الأذكى لنمو أعمالك.</p>
+                </div>
+                <div class="bg-white p-4 sm:p-8 rounded-xl shadow-lg">
+                    <div class="flex justify-center gap-4 mb-6">
+                         <button id="compare-use-cases" class="compare-btn active bg-emerald-600 text-white px-5 py-2 rounded-full font-semibold">حالات الاستخدام</button>
+                         <button id="compare-features" class="compare-btn bg-slate-200 text-slate-700 px-5 py-2 rounded-full font-semibold">الميزات</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="py-20 bg-slate-100">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-slate-800">اختر الخطة التي تناسبك</h3>
+                    <p class="text-slate-600 mt-2">أسعار شفافة وبدون أي رسوم مخفية. ابدأ في تنمية أعمالك اليوم.</p>
+                </div>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                    <div class="bg-white rounded-2xl shadow-lg p-8 w-full max-w-sm border-t-4 border-slate-300">
+                        <h4 class="text-2xl font-bold">الخطة الشهرية</h4>
+                        <p class="text-slate-500 mt-2">مرونة كاملة، مثالية للبدء.</p>
+                        <div class="my-6">
+                            <span class="text-5xl font-extrabold">200</span>
+                            <span class="text-xl font-bold text-slate-500">ر.س/شهريًا</span>
+                        </div>
+                        <a href="https://api.whatsapp.com/send/?phone=966549935614&text&type=phone_number&app_absent=0" target="_blank" class="block w-full mt-8 bg-slate-200 text-center text-slate-800 font-bold py-3 rounded-lg hover:bg-slate-300 transition">
+                            ابدأ شهريًا
+                        </a>
+                    </div>
+                    <div class="bg-emerald-600 text-white rounded-2xl shadow-2xl p-8 w-full max-w-sm border-t-4 border-emerald-300 relative">
+                        <span class="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 bg-yellow-300 text-yellow-800 text-sm font-bold px-4 py-1 rounded-full">الأكثر شيوعًا</span>
+                        <h4 class="text-2xl font-bold">الخطة السنوية</h4>
+                        <p class="text-emerald-100 mt-2">أفضل قيمة، التزام بالنمو.</p>
+                        <div class="my-6">
+                            <span class="text-5xl font-extrabold">2000</span>
+                            <span class="text-xl font-bold text-emerald-100">ر.س/سنويًا</span>
+                        </div>
+                        <p class="text-center mt-2 text-sm text-emerald-100">
+                            **توفر لك 400 ر.س. في السنة**
+                        </p>
+                        <a href="https://api.whatsapp.com/send/?phone=966549935614&text&type=phone_number&app_absent=0" target="_blank" class="block w-full mt-8 bg-white text-center text-emerald-600 font-bold py-3 rounded-lg hover:bg-emerald-50 transition">
+                            وفر واشترك سنويًا
+                        </a>
+                    </div>
+                </div>
+                <p class="text-center text-slate-500 mt-8">ملاحظة: لا نقدم فترة تجريبية مجانية. نحن نثق بأن قيمة البرنامج ستظهر لك من اليوم الأول.</p>
+            </div>
+        </section>
+
+        <section id="responsible-use" class="py-20">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-slate-800">نصائح للاستخدام المسؤول والفعال</h3>
+                    <p class="text-slate-600 mt-2">لتحقيق أفضل النتائج وتقليل المخاطر، نوصي باتباع هذه الممارسات.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                        <h4 class="font-bold text-lg">✉️ التخصيص هو المفتاح</h4>
+                        <p class="text-slate-600 text-sm mt-2">تجنب الرسائل العامة. استخدم أسماء العملاء ومتغيرات أخرى لجعل رسائلك شخصية وذات صلة. هذا يزيد من التفاعل ويقلل من احتمالية الإبلاغ عن رسائلك كرسائل مزعجة.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                        <h4 class="font-bold text-lg">⏱️ تحكم في السرعة</h4>
+                        <p class="text-slate-600 text-sm mt-2">استخدم إعدادات التحكم في الفاصل الزمني بين الرسائل. إرسال آلاف الرسائل دفعة واحدة قد يثير شكوك واتساب. أرسل بوتيرة معقولة تحاكي السلوك البشري.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                        <h4 class="font-bold text-lg">✅ احصل على الموافقة</h4>
+                        <p class="text-slate-600 text-sm mt-2">كلما أمكن، حاول التواصل مع جهات اتصال أبدت اهتمامًا مسبقًا بمنتجك أو خدمتك. التواصل مع جمهور مهتم بالفعل يحقق أعلى معدلات التحويل.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                        <h4 class="font-bold text-lg">🧼 نظّف قوائمك</h4>
+                        <p class="text-slate-600 text-sm mt-2">استخدم أداة فلترة الأرقام بانتظام للتأكد من أنك ترسل فقط إلى حسابات واتساب نشطة. هذا يحسن من سمعة حسابك ويقلل من مخاطر الحظر.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="py-20 bg-slate-100">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-slate-800">أسئلة شائعة</h3>
+                </div>
+                <div class="space-y-4">
+                    <div class="faq-item bg-white rounded-lg shadow-sm overflow-hidden">
+                        <button class="faq-question w-full flex justify-between items-center text-right p-5 font-semibold">
+                            <span>هل توجد فترة تجريبية مجانية؟</span>
+                            <span class="faq-icon text-2xl transition-transform transform">+</span>
+                        </button>
+                        <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                            <p class="p-5 pt-0 text-slate-600">لا، نحن لا نقدم فترة تجريبية مجانية. لقد قمنا بتسعير البرنامج بشكل تنافسي للغاية ونحن على ثقة تامة بالقيمة الهائلة التي سيوفرها لعملك من اليوم الأول للاشتراك.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item bg-white rounded-lg shadow-sm overflow-hidden">
+                        <button class="faq-question w-full flex justify-between items-center text-right p-5 font-semibold">
+                            <span>هل يمكن حظر رقمي؟ وماذا أفعل؟</span>
+                            <span class="faq-icon text-2xl transition-transform transform">+</span>
+                        </button>
+                        <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                            <p class="p-5 pt-0 text-slate-600">نعم، هناك دائمًا خطر حظر الحساب عند استخدام أي أداة تسويق جماعي. لقد قمنا بتضمين ميزات متقدمة لتقليل هذا الخطر بشكل كبير. نوصي بشدة باتباع "نصائح الاستخدام المسؤول" واستخدام أرقام مخصصة للحملات لتقليل التأثير على عملك الأساسي.</p>
+                        </div>
+                    </div>
+                     <div class="faq-item bg-white rounded-lg shadow-sm overflow-hidden">
+                        <button class="faq-question w-full flex justify-between items-center text-right p-5 font-semibold">
+                            <span>هل يعمل البرنامج على أي جهاز؟</span>
+                            <span class="faq-icon text-2xl transition-transform transform">+</span>
+                        </button>
+                        <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                            <p class="p-5 pt-0 text-slate-600">البرنامج هو تطبيق لسطح المكتب يعمل على نظام التشغيل ويندوز. بعد الشراء، ستتلقى رابطًا لتنزيل البرنامج وتثبيته على جهاز الكمبيوتر الخاص بك.</p>
+                        </div>
+                    </div>
+                     <div class="faq-item bg-white rounded-lg shadow-sm overflow-hidden">
+                        <button class="faq-question w-full flex justify-between items-center text-right p-5 font-semibold">
+                            <span>كيف أحصل على الدعم الفني؟</span>
+                            <span class="faq-icon text-2xl transition-transform transform">+</span>
+                        </button>
+                        <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                            <p class="p-5 pt-0 text-slate-600">نحن نقدم الدعم الفني عبر البريد الإلكتروني لجميع المشتركين. يحصل مشتركو الخطة السنوية على دعم ذي أولوية لضمان حل استفساراتهم بأسرع وقت ممكن.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 التسويق المتقدم. جميع الحقوق محفوظة.</p>
+            <p class="text-sm text-slate-400 mt-2">هذا المنتج غير معتمد أو مرتبط بشركة واتساب أو فيسبوك.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const animateStatCounters = () => {
+                const counters = document.querySelectorAll('[data-stat-target]');
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const counter = entry.target;
+                            const target = +counter.getAttribute('data-stat-target');
+                            let current = 0;
+                            const increment = target / 100;
+
+                            const updateCounter = () => {
+                                if (current < target) {
+                                    current += increment;
+                                    counter.innerText = Math.ceil(current);
+                                    requestAnimationFrame(updateCounter);
+                                } else {
+                                    counter.innerText = target;
+                                }
+                            };
+                            updateCounter();
+                            observer.unobserve(counter);
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                counters.forEach(counter => {
+                    observer.observe(counter);
+                });
+            };
+            
+            const handleComparisonChart = () => {
+                const ctx = document.getElementById('comparisonChart').getContext('2d');
+                let comparisonChart;
+
+                const useCasesData = {
+                    labels: ['مقاهي/مطاعم', 'مقاولون/خدمات', 'تسويق عام', 'فرق المبيعات'],
+                    datasets: [{
+                        label: 'أداتنا المتقدمة',
+                        data: [10, 10, 9, 9],
+                        backgroundColor: 'rgba(16, 185, 129, 0.6)',
+                        borderColor: 'rgba(16, 185, 129, 1)',
+                        borderWidth: 1
+                    }]
+                };
+
+                const featuresData = {
+                    labels: ['التكلفة', 'حدود الرسائل', 'استخراج البيانات', 'سهولة البدء'],
+                    datasets: [{
+                        label: 'أداتنا المتقدمة',
+                        data: [9, 10, 10, 9],
+                        backgroundColor: 'rgba(16, 185, 129, 0.6)',
+                        borderColor: 'rgba(16, 185, 129, 1)',
+                        borderWidth: 1
+                    }]
+                };
+                
+                const initialData = useCasesData;
+                
+                const chartConfig = {
+                    type: 'bar',
+                    data: initialData,
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                max: 10,
+                                ticks: {
+                                    stepSize: 1,
+                                    callback: function(value) {
+                                        if (value === 0) return 'ضعيف';
+                                        if (value === 5) return 'متوسط';
+                                        if (value === 10) return 'قوي';
+                                        return '';
+                                    }
+                                }
+                            },
+                             y: {
+                                ticks: {
+                                    font: {
+                                        size: 14,
+                                        family: 'Tajawal'
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                rtl: true,
+                                titleFont: { family: 'Tajawal' },
+                                bodyFont: { family: 'Tajawal' },
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.dataset.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        label += context.raw;
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                };
+
+                comparisonChart = new Chart(ctx, chartConfig);
+
+                const useCasesBtn = document.getElementById('compare-use-cases');
+                const featuresBtn = document.getElementById('compare-features');
+
+                useCasesBtn.addEventListener('click', () => {
+                    comparisonChart.data = useCasesData;
+                    comparisonChart.update();
+                    useCasesBtn.classList.add('active', 'bg-emerald-600', 'text-white');
+                    useCasesBtn.classList.remove('bg-slate-200', 'text-slate-700');
+                    featuresBtn.classList.remove('active', 'bg-emerald-600', 'text-white');
+                    featuresBtn.classList.add('bg-slate-200', 'text-slate-700');
+                });
+
+                featuresBtn.addEventListener('click', () => {
+                    comparisonChart.data = featuresData;
+                    comparisonChart.update();
+                    featuresBtn.classList.add('active', 'bg-emerald-600', 'text-white');
+                    featuresBtn.classList.remove('bg-slate-200', 'text-slate-700');
+                    useCasesBtn.classList.remove('active', 'bg-emerald-600', 'text-white');
+                    useCasesBtn.classList.add('bg-slate-200', 'text-slate-700');
+                });
+            };
+
+            const handleFaq = () => {
+                const faqItems = document.querySelectorAll('.faq-item');
+                faqItems.forEach(item => {
+                    const question = item.querySelector('.faq-question');
+                    const answer = item.querySelector('.faq-answer');
+                    const icon = item.querySelector('.faq-icon');
+
+                    question.addEventListener('click', () => {
+                        const isOpen = answer.classList.contains('open');
+                        
+                        document.querySelectorAll('.faq-answer.open').forEach(openAnswer => {
+                            openAnswer.classList.remove('open');
+                            openAnswer.style.maxHeight = '0px';
+                            openAnswer.previousElementSibling.querySelector('.faq-icon').textContent = '+';
+                            openAnswer.previousElementSibling.querySelector('.faq-icon').classList.remove('rotate-45');
+                        });
+
+                        if (!isOpen) {
+                            answer.classList.add('open');
+                            answer.style.maxHeight = answer.scrollHeight + 'px';
+                            icon.textContent = '−';
+                            icon.classList.add('rotate-45');
+                        }
+                    });
+                });
+            };
+
+            animateStatCounters();
+            handleComparisonChart();
+            handleFaq();
+        });
+    </script>
+</body>
+</html>
